@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>ITC</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #006600;
+            color: #ffffff;
+        }
+
+        nav {
+            background-color: darkgreen;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border: 2px solid white;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-left img {
+            height: 50px;
+            border-radius: 8px;
+        }
+
+        .nav-left h1 {
+            color: whitesmoke;
+            font-size: 24px;
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: forestgreen;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            ul {
+                flex-direction: column;
+                width: 100%;
+                padding-top: 10px;
+            }
+        }
+
+        .card-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            color: #000000;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 10px;
+            max-width: 300px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            color: #000000;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: black;
+        }
+
+        footer {
+            border: 2px solid white;
+        }
+        h2{
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <img src="Images/Flag.webp" alt="Tourism Logo">
+            <h1>All about Pakistan</h1>
+        </div>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="capital.html">ICT</a></li>
+            <li><a href="punjab.html">Punjab</a></li>
+            <li><a href="kpk.html">KPK</a></li>
+            <li><a href="sindh.html">Sindh</a></li>
+            <li><a href="balochistan.html">Balochistan</a></li>
+            <li><a href="gb.html">Gilgit Baltistan</a></li>
+            <li><a href="ajk.html">AJK</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+            <!-- Welcome Section -->
+            <section style="padding: 40px 20px; background-color: #f4f4f4; text-align: center;">
+                <h2 style="font-size: 32px; color: #006400; margin-bottom: 20px;">Islamabad</h2>
+                <p style="font-size: 18px; max-width: 800px; margin: auto; color: forestgreen;">
+                    Islamabad is the capital city of Pakistan and is admired globally for its beauty, cleanliness, and calm atmosphere. Surrounded by the stunning Margalla Hills, it offers a perfect blend of nature and modern life. The city is famous for
+                    its peaceful vibe, organized layout, and lush green parks. Popular tourist spots include Rawal Lake, Shah Allah Ditta Caves, Lok Virsa Museum, and Pir Sohawa, where visitors can enjoy panoramic views and rich culture.Islamabad is also home to embassies, government buildings, and top universities, making it a hub of national activity. Whether you're a nature lover or a history fan, Islamabad welcomes everyone with open arms.
+                </p>
+            </section>
+            <h2>Must Visit Tourist Spots in Islamabad</h2>
+    <div class="card-grid">
+        <div class="card"
+            onclick="openModal('Faisal Mosque', 'Faisal Mosque is the largest mosque in Pakistan and a symbol of Islamabad. Its stunning architecture and scenic location at the base of the Margalla Hills make it a must-visit spot.')">
+            <img src="Images/faisal mosque.jpg" alt="Faisal Mosque">
+            <h3>Faisal Mosque</h3>
+        </div>
+
+        <div class="card"
+            onclick="openModal('Daman-e-Koh', 'Daman-e-Koh is a beautiful viewpoint in the Margalla Hills National Park. It offers panoramic views of Islamabad and is a popular picnic and sightseeing spot.')">
+            <img src="Images/Daman-e-Koh.jpg" alt="Daman-e-Koh">
+            <h3>Daman-e-Koh</h3>
+        </div>
+
+        <div class="card"
+            onclick="openModal('Pakistan Monument', 'The Pakistan Monument is a national symbol representing unity. Its unique flower-shaped architecture and museum inside attract both locals and tourists.')">
+            <img src="Images/pak monument.webp" alt="Pakistan Monument">
+            <h3>Pakistan Monument</h3>
+        </div>
+
+        <div class="card"
+            onclick="openModal('Rawal Lake', 'Rawal Lake is a serene artificial reservoir that offers boating, walking trails, and picnic spots surrounded by natural beauty.')">
+            <img src="Images/rawal lake.jpg" alt="Rawal Lake">
+            <h3>Rawal Lake</h3>
+        </div>
+
+        <div class="card"
+            onclick="openModal('Lok Virsa Museum', 'Lok Virsa Museum showcases the rich cultural heritage of Pakistan with traditional crafts, music, and art. A great place to explore the country’s folk history.')">
+            <img src="Images/lok virsa muesem.jpg" alt="Lok Virsa Museum">
+            <h3>Lok Virsa Museum</h3>
+        </div>
+
+        <div class="card"
+            onclick="openModal('Shah Allah Ditta Caves', 'Shah Allah Ditta Caves are ancient Buddhist caves over 2,400 years old, located at the foot of the Margalla Hills. Surrounded by nature and history, this hidden gem offers a peaceful escape and a glimpse into the past.')">
+            <img src="Images/-Shah_Allah_Ditta_caves_2.jpg" alt="Shah Allah Ditta Caves">
+            <h3>Shah Allah Ditta Caves</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Trail 5', 'Trail 5 is one of the most famous hiking paths in Islamabad, stretching through the lush Margalla Hills. It’s perfect for nature lovers and fitness enthusiasts, offering scenic views, waterfalls, and a refreshing connection to nature.')">
+            <img src="Images/trail5.jpg" alt="Trail 5">
+            <h3>Trail 5</h3>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background-color: #006400; color: white; padding: 20px 0; text-align: center; margin-top: 40px;">
+        <div style="max-width: 1200px; margin: auto;">
+            <p style="font-size: 18px; margin-bottom: 10px;">&copy; 2025 Pakistan Tourism. All Rights Reserved.</p>
+            <p style="font-size: 16px;">
+                <a href="privacy.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Privacy Policy</a>
+                |
+                <a href="terms.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Terms of Use</a> |
+                <a href="contact.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Contact Us</a>
+            </p>
+            <p style="margin-top: 10px; font-size: 14px;">Follow us on
+                <a href="#" style="color: #90ee90; text-decoration: none;">Instagram</a>,
+                <a href="#" style="color: #90ee90; text-decoration: none;">Facebook</a>,
+                <a href="#" style="color: #90ee90; text-decoration: none;">Twitter</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script>
+        function openModal(title, description) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDescription').innerText = description;
+            document.getElementById('infoModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+
+        window.onclick = function (event) {
+            let modal = document.getElementById('infoModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+
+</html>

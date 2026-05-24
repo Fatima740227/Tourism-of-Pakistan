@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>home</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #006600;
+            color: #ffffff;
+        }
+
+        nav {
+            background-color: darkgreen;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border: 2px solid white;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-left img {
+            height: 50px;
+            border-radius: 8px;
+        }
+
+        .nav-left h1 {
+            color: whitesmoke;
+            font-size: 24px;
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: forestgreen;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            ul {
+                flex-direction: column;
+                width: 100%;
+                padding-top: 10px;
+            }
+        }
+
+        .card-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            color: #000000;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 10px;
+            max-width: 300px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            color: #000000;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: black;
+        }
+
+        footer {
+            border: 2px solid white;
+        }
+
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <img src="Images/Flag.webp" alt="Tourism Logo">
+            <h1>All about Pakistan</h1>
+        </div>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="capital.html">ICT</a></li>
+            <li><a href="punjab.html">Punjab</a></li>
+            <li><a href="kpk.html">KPK</a></li>
+            <li><a href="sindh.html">Sindh</a></li>
+            <li><a href="balochistan.html">Balochistan</a></li>
+            <li><a href="gb.html">Gilgit Baltistan</a></li>
+            <li><a href="ajk.html">AJK</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+    <!-- Welcome Section -->
+    <section style="padding: 40px 20px; background-color: #f4f4f4; text-align: center;">
+        <h2 style="font-size: 32px; color: #006400; margin-bottom: 20px;">Khyber Pakhtunkhwa</h2>
+        <p style="font-size: 18px; max-width: 800px; margin: auto; color: forestgreen;">
+            Khyber Pakhtunkhwa (KPK) is known for its majestic mountains, rich cultural heritage, and adventure tourism.
+            With stunning landscapes, ancient forts, and historical sites, KPK offers breathtaking experiences. The
+            province is home to hospitable people, delicious cuisine, and unforgettable natural beauty.
+        </p>
+    </section>
+    <h2>Must Visit Tourist Spots in Khyber Pakhtunkhwa</h2>
+    <div class="card-grid">
+        <div class="card"
+            onclick="openModal('Mahodand Lake', 'Located in Swat Valley, Mahodand Lake is a pristine alpine lake surrounded by pine forests and mountains, perfect for fishing and boating.')">
+            <img src="Images/mahodand lake.webp" alt="Mahodand Lake">
+            <h3>Mahodand Lake</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Bala Hisar Fort', 'Bala Hisar Fort in Peshawar is a historic fortress offering panoramic views of the city and a glimpse into centuries of history.')">
+            <img src="Images/qbf.jpg" alt="Bala Hisar Fort">
+            <h3>Bala Hisar Fort</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Saiful Muluk Lake', 'Located in Naran, Lake Saiful Muluk is a fairy tale-like lake famous for its crystal-clear waters and scenic surroundings.')">
+            <img src="Images/Saif-Ul-Malook-Lake.jpg" alt="Saiful Muluk Lake">
+            <h3>Saiful Muluk Lake</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Takht-i-Bahi', 'Takht-i-Bahi is a well-preserved Buddhist monastic complex and a UNESCO World Heritage Site dating back to the 1st century AD.')">
+            <img src="Images/-takht-i-bhai.jpg" alt="Takht-i-Bahi">
+            <h3>Takht-i-Bahi</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Malam Jabba', 'Malam Jabba is a popular ski resort in KPK offering skiing, chair lifts, zip-lining, and panoramic mountain views.')">
+            <img src="Images/malam-jabba.jpg" alt="Malam Jabba">
+            <h3>Malam Jabba</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Shogran', 'Shogran is a hill station in Kaghan Valley known for its lush green meadows, peaceful ambiance, and views of snow-covered peaks.')">
+            <img src="Images/shogran.webp" alt="Shogran">
+            <h3>Shogran</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Jamrud Fort', 'Jamrud Fort, near the Khyber Pass, is a historical military fort that played a significant role in regional history.')">
+            <img src="Images/jamrud.webp" alt="Jamrud Fort">
+            <h3>Jamrud Fort</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Sethi House', 'Sethi House in Peshawar showcases elegant 19th-century architecture, beautifully decorated with wood carvings and stained glass.')">
+            <img src="Images/sehi house museum.webp" alt="Sethi House">
+            <h3>Sethi House</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Lulusar Lake', 'Lulusar Lake is a beautiful glacial lake in the Kaghan Valley surrounded by snow-capped mountains, offering incredible views.')">
+            <img src="Images/lulusar-lake.jpg" alt="Lulusar Lake">
+            <h3>Lulusar Lake</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Thandiani', 'Thandiani is a cool and lush green hill station in Abbottabad, ideal for escaping the summer heat and enjoying nature walks.')">
+            <img src="Images/thandiani.jpg" alt="Thandiani">
+            <h3>Thandiani</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Ayun Valley', 'Ayun Valley lies between Chitral and Kalash, offering majestic views, peaceful atmosphere, and a great place for camping and relaxing.')">
+            <img src="Images/Ayun_Valley.jpg" alt="Ayun Valley">
+            <h3>Ayun Valley</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Khyber Pass', 'The Khyber Pass is a historic mountain pass linking Pakistan with Afghanistan. It has great strategic and historical importance.')">
+            <img src="Images/Khyber_Pass.jpg" alt="Khyber Pass">
+            <h3>Khyber Pass</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Kumrat Valley', 'Kumrat Valley is a hidden gem in Upper Dir, KPK, known for its dense forests, gushing rivers, and peaceful environment. Ideal for camping and nature enthusiasts.')">
+            <img src="Images/kumrat.jpg" alt="Kumrat Valley">
+            <h3>Kumrat Valley</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Kalam Valley', 'Kalam Valley in Swat is famous for its lush greenery, majestic mountains, and flowing rivers. A perfect destination for tourists seeking scenic beauty and serenity.')">
+            <img src="Images/kalam.jpg" alt="Kalam Valley">
+            <h3>Kalam Valley</h3>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background-color: #006400; color: white; padding: 20px 0; text-align: center; margin-top: 40px;">
+        <div style="max-width: 1200px; margin: auto;">
+            <p style="font-size: 18px; margin-bottom: 10px;">&copy; 2025 Pakistan Tourism. All Rights Reserved.</p>
+            <p style="font-size: 16px;">
+                <a href="privacy.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Privacy Policy</a>
+                |
+                <a href="terms.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Terms of Use</a> |
+                <a href="contact.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Contact Us</a>
+            </p>
+            <p style="margin-top: 10px; font-size: 14px;">Follow us on
+                <a href="#" style="color: #90ee90; text-decoration: none;">Instagram</a>,
+                <a href="#" style="color: #90ee90; text-decoration: none;">Facebook</a>,
+                <a href="#" style="color: #90ee90; text-decoration: none;">Twitter</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script>
+        function openModal(title, description) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDescription').innerText = description;
+            document.getElementById('infoModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+
+        window.onclick = function (event) {
+            let modal = document.getElementById('infoModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+
+</html>

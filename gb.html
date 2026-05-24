@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Gilgit-Baltistan</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #006600;
+            color: #ffffff;
+        }
+
+        nav {
+            background-color: darkgreen;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border: 2px solid white;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-left img {
+            height: 50px;
+            border-radius: 8px;
+        }
+
+        .nav-left h1 {
+            color: whitesmoke;
+            font-size: 24px;
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: forestgreen;
+        }
+
+        .card-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            color: #000000;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 10px;
+            max-width: 300px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            color: #000000;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: black;
+        }
+
+        footer {
+            border: 2px solid white;
+        }
+
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <img src="Images/Flag.webp" alt="Tourism Logo">
+            <h1>All about Pakistan</h1>
+        </div>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="capital.html">ICT</a></li>
+            <li><a href="punjab.html">Punjab</a></li>
+            <li><a href="kpk.html">KPK</a></li>
+            <li><a href="sindh.html">Sindh</a></li>
+            <li><a href="balochistan.html">Balochistan</a></li>
+            <li><a href="gb.html">Gilgit Baltistan</a></li>
+            <li><a href="ajk.html">AJK</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <section style="padding: 40px 20px; background-color: #f4f4f4; text-align: center;">
+        <h2 style="font-size: 32px; color: #006400; margin-bottom: 20px;">Gilgit-Baltistan</h2>
+        <p style="font-size: 18px; max-width: 800px; margin: auto; color: forestgreen;">
+            Gilgit-Baltistan is a stunning region in the north of Pakistan, known for its towering mountains,  crystal-clear lakes, and peaceful valleys. It's a paradise for nature lovers, trekkers, and photographers. With breathtaking landscapes like Hunza, Skardu, and Deosai, it offers an unforgettable experience.
+        </p>
+    </section>
+
+    <h2>Must Visit Tourist Spots in Gilgit-Baltistan</h2>
+    <div class="card-grid">
+
+        <div class="card"
+            onclick="openModal('Hunza Valley', 'Hunza Valley is a magical destination surrounded by snow-capped peaks. Known for its clean air, friendly people, and apricot trees, it’s one of the most visited valleys in Pakistan.')">
+            <img src="Images/hunza valley.jpg" alt="Hunza Valley">
+            <h3>Hunza Valley</h3>
+        </div>
+
+        <div class="card"
+            onclick="openModal('Fairy Meadows', 'Fairy Meadows is a lush green plateau near Nanga Parbat, the world’s ninth-highest mountain. It’s perfect for camping, stargazing, and hiking.')">
+            <img src="Images/fairy meadows.jpg" alt="Fairy Meadows">
+            <h3>Fairy Meadows</h3>
+        </div>
+
+        <div class="card"
+            onclick="openModal('Deosai Plains', 'Deosai is the second-highest plateau in the world, covered with wildflowers and home to the rare Himalayan brown bear.')">
+            <img src="Images/deosai.jpg" alt="Deosai Plains">
+            <h3>Deosai Plains</h3>
+        </div>
+
+        <div class="card"
+            onclick="openModal('Attabad Lake', 'Attabad Lake was formed after a landslide in 2010. Its turquoise blue waters are breathtaking and perfect for boating and jet skiing.')">
+            <img src="Images/attabad lake.jpg" alt="Attabad Lake">
+            <h3>Attabad Lake</h3>
+        </div>
+
+        <div class="card"
+            onclick="openModal('Shangrilla Resort', 'Shangrilla Resort in Skardu is known as “Heaven on Earth” with its heart-shaped lake, beautiful gardens, and cozy cottages.')">
+            <img src="Images/shangrilla resort.jpg" alt="Shangrilla Resort">
+            <h3>Shangrilla Resort</h3>
+        </div>
+
+        <div class="card"
+            onclick="openModal('Manthoka Waterfall', 'Manthoka Waterfall is a stunning natural waterfall located near Skardu, surrounded by rocky cliffs and green pastures.')">
+            <img src="Images/manthoka.jpg" alt="Manthoka Waterfall">
+            <h3>Manthoka Waterfall</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Orange Loft', 'Orange Loft is a unique mountain café in Gilgit that offers a cozy atmosphere, great food, and amazing views of the valley.')">
+           <img src="Images/orange loft.jpg" alt="orange loft">
+           <h3>Orange Loft</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Khunjerab Pass', 'Khunjerab Pass is a majestic mountain pass connecting Pakistan with China. Surrounded by snow-covered peaks, it offers stunning views and is the highest paved international border in the world.')">
+            <img src="Images/khunjerab-pass-.jpg" alt="Khunjerab Pass">
+            <h3>Khunjerab Pass</h3>
+        </div>
+        
+        <div class="card"
+            onclick="openModal('Attabad Lake', 'Attabad Lake was formed after a massive landslide in 2010. Its turquoise blue water surrounded by mountains makes it one of the most beautiful lakes in Pakistan.')">
+            <img src="Images/attabad lake.jpg" alt="Attabad Lake">
+            <h3>Attabad Lake</h3>
+        </div>
+        
+        <div class="card"
+            onclick="openModal('Passu Cones', 'Passu Cones are unique pointed mountain peaks in the Hunza Valley. They are a favorite among photographers and trekkers due to their distinctive shape and breathtaking scenery.')">
+            <img src="Images/passu cones.jpg" alt="Passu Cones">
+            <h3>Passu Cones</h3>
+        </div>
+        
+        <div class="card"
+            onclick="openModal('Nalter Valley', 'Nalter Valley is a hidden gem in Gilgit-Baltistan with green meadows, crystal-clear streams, and peaceful surroundings — perfect for nature lovers.')">
+            <img src="Images/naltar-valley.jpg" alt="Nalter Valley">
+            <h3>Nalter Valley</h3>
+        </div>
+        
+        <div class="card"
+            onclick="openModal('Altit Fort', 'Altit Fort is a 900-year-old fort located in Hunza. It is a symbol of the region’s rich heritage and offers panoramic views of the valley.')">
+            <img src="Images/altit fort.webp" alt="Altit Fort">
+            <h3>Altit Fort</h3>
+        </div>
+        
+        <div class="card"
+            onclick="openModal('Rama Meadows', 'Rama Meadows is a serene destination near Astore, known for its green pastures, dense pine forests, and views of Nanga Parbat.')">
+            <img src="Images/rama medows.jpg" alt="Rama Meadows">
+            <h3>Rama Meadows</h3>
+        </div>
+        
+        <div class="card"
+            onclick="openModal('Satpara Lake', 'Satpara Lake is a beautiful natural lake near Skardu. Its clear water and mountainous backdrop make it a popular tourist spot for boating and relaxing.')">
+            <img src="Images/Satpara-Lake.jpg" alt="Satpara Lake">
+            <h3>Satpara Lake</h3>
+        </div>
+        
+        <div class="card"
+            onclick="openModal('Skardu', 'Skardu is the gateway to some of the world’s highest peaks including K2. It’s a stunning valley offering lakes, mountains, and rich Balti culture.')">
+            <img src="Images/skardu.jpg" alt="Skardu">
+            <h3>Skardu</h3>
+        </div>
+    </div>
+
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+        </div>
+    </div>
+
+    <footer style="background-color: #006400; color: white; padding: 20px 0; text-align: center; margin-top: 40px;">
+        <div style="max-width: 1200px; margin: auto;">
+            <p style="font-size: 18px; margin-bottom: 10px;">&copy; 2025 Pakistan Tourism. All Rights Reserved.</p>
+            <p style="font-size: 16px;">
+                <a href="privacy.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Privacy Policy</a>
+                |
+                <a href="terms.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Terms of Use</a> |
+                <a href="contact.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Contact Us</a>
+            </p>
+            <p style="margin-top: 10px; font-size: 14px;">Follow us on
+                <a href="#" style="color: #90ee90; text-decoration: none;">Instagram</a>,
+                <a href="#" style="color: #90ee90; text-decoration: none;">Facebook</a>,
+                <a href="#" style="color: #90ee90; text-decoration: none;">Twitter</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function openModal(title, description) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDescription').innerText = description;
+            document.getElementById('infoModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+
+        window.onclick = function (event) {
+            const modal = document.getElementById('infoModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+
+</html>

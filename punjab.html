@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>punjab</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #006600;
+            color: #ffffff;
+        }
+
+        nav {
+            background-color: darkgreen;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border: 2px solid white;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-left img {
+            height: 50px;
+            border-radius: 8px;
+        }
+
+        .nav-left h1 {
+            color: whitesmoke;
+            font-size: 24px;
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: forestgreen;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            ul {
+                flex-direction: column;
+                width: 100%;
+                padding-top: 10px;
+            }
+        }
+
+        .card-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            color: #000000;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 10px;
+            max-width: 300px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            color: #000000;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: black;
+        }
+
+        footer {
+            border: 2px solid white;
+        }
+
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <img src="Images/Flag.webp" alt="Tourism Logo">
+            <h1>All about Pakistan</h1>
+        </div>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="capital.html">ICT</a></li>
+            <li><a href="punjab.html">Punjab</a></li>
+            <li><a href="kpk.html">KPK</a></li>
+            <li><a href="sindh.html">Sindh</a></li>
+            <li><a href="balochistan.html">Balochistan</a></li>
+            <li><a href="gb.html">Gilgit Baltistan</a></li>
+            <li><a href="ajk.html">AJK</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+    <!-- Welcome Section -->
+    <section style="padding: 40px 20px; background-color: #f4f4f4; text-align: center;">
+        <h2 style="font-size: 32px; color: #006400; margin-bottom: 20px;">Punjab</h2>
+        <p style="font-size: 18px; max-width: 800px; margin: auto; color: forestgreen;">
+            Punjab is the heart of Pakistan, celebrated for its historic sites, vibrant culture, and warm hospitality. From the Mughal architecture of Lahore to the spiritual sites of Nankana Sahib and Kartarpur, Punjab offers a diverse and colorful experience. Its rich fields, traditional music, and festive spirit make it a must-visit destination.
+        </p>
+    </section>
+    <h2>Must Visit Tourist Spots in Punjab</h2>
+    <div class="card-grid">
+        <div class="card"
+            onclick="openModal('Minar-e-Pakistan', 'Minar-e-Pakistan is a historical monument located in Lahore, built to commemorate the Lahore Resolution of 1940. It stands as a symbol of Pakistan’s struggle for independence.')">
+            <img src="Images/Minar_e_Pakistan.jpg" alt="Minar-e-Pakistan">
+            <h3>Minar-e-Pakistan</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Wagah Border', 'The Wagah Border is a famous crossing point between Pakistan and India, known for its daily flag-lowering ceremony that draws crowds with patriotic displays and military drills.')">
+            <img src="Images/wagah border.jpg" alt="Wagah Border">
+            <h3>Wagah Border</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Badshahi Mosque', 'The Badshahi Mosque in Lahore is one of the largest and most majestic mosques in the world. Built during the Mughal era, it features red sandstone architecture and a massive courtyard.')">
+            <img src="Images/bm  new.jpg" alt="Badshahi Mosque">
+            <h3>Badshahi Mosque</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Lahore Fort', 'Lahore Fort is a UNESCO World Heritage Site known for its beautiful palaces, gardens, and historic gates. It reflects the grandeur of Mughal architecture.')">
+            <img src="Images/fort.jpg" alt="Lahore Fort">
+            <h3>Lahore Fort</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Murree', 'Murree is a hill station in Punjab known for its cool climate, scenic views, and pine forests. It’s a popular retreat for families and tourists.')">
+            <img src="Images/muree.jpg" alt="Murree">
+            <h3>Murree</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Mughal Gardens', 'The Mughal Gardens of Lahore are historic gardens that feature elegant landscaping, water channels, and floral beauty. A peaceful escape into Mughal-era aesthetics.')">
+            <img src="Images/Mughal-Garden-.webp" alt="Mughal Gardens">
+            <h3>Mughal Gardens</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Neela Wahn Waterfall', 'Neela Wahn is a stunning waterfall near Kallar Kahar, known for its clear blue water and natural rock pools. It’s a hidden gem for nature lovers.')">
+            <img src="Images/Neela-Wahn-Waterfall.jpg" alt="Neela Wahn Waterfall">
+            <h3>Neela Wahn Waterfall</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Khewra Salt Mines', 'Khewra Salt Mines is the second-largest salt mine in the world. Visitors can explore tunnels, salt rooms, and a mosque carved entirely out of salt.')">
+            <img src="Images/Khewra-Salt-Mine.jpg" alt="Khewra Salt Mines">
+            <h3>Khewra Salt Mines</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Taxila Museum', 'Taxila Museum houses artifacts from the ancient city of Taxila, including relics from the Gandhara civilization and Buddhist heritage.')">
+            <img src="Images/Taxila-Museum.jpg" alt="Taxila Museum">
+            <h3>Taxila Museum</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Rohtas Fort', 'Rohtas Fort is a 16th-century fort built by Sher Shah Suri near Jhelum. It features massive defensive walls, gateways, and a fascinating blend of Turkish and Islamic architecture.')">
+            <img src="Images/Rohtas_Fort_.jpg" alt="Rohtas Fort">
+            <h3>Rohtas Fort</h3>
+        </div>
+        <div class="card"
+            onclick="openModal('Qila Katas', 'Qila Katas, also known as Katas Raj Temples, is a complex of ancient Hindu temples in Chakwal. It is surrounded by a sacred pond and steeped in spiritual and historical significance.')">
+            <img src="Images/qila katas.jpg" alt="Qila Katas">
+            <h3>Qila Katas</h3>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background-color: #006400; color: white; padding: 20px 0; text-align: center; margin-top: 40px;">
+        <div style="max-width: 1200px; margin: auto;">
+            <p style="font-size: 18px; margin-bottom: 10px;">&copy; 2025 Pakistan Tourism. All Rights Reserved.</p>
+            <p style="font-size: 16px;">
+                <a href="privacy.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Privacy Policy</a>
+                |
+                <a href="terms.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Terms of Use</a> |
+                <a href="contact.html" style="color: #ffffff; text-decoration: none; margin: 0 10px;">Contact Us</a>
+            </p>
+            <p style="margin-top: 10px; font-size: 14px;">Follow us on
+                <a href="#" style="color: #90ee90; text-decoration: none;">Instagram</a>,
+                <a href="#" style="color: #90ee90; text-decoration: none;">Facebook</a>,
+                <a href="#" style="color: #90ee90; text-decoration: none;">Twitter</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script>
+        function openModal(title, description) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDescription').innerText = description;
+            document.getElementById('infoModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+
+        window.onclick = function (event) {
+            let modal = document.getElementById('infoModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+
+</html>
